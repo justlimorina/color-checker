@@ -5,12 +5,12 @@
 [![Website](https://img.shields.io/badge/Website-Live_Demo-2E7D32?style=flat-square&logo=googlechrome&logoColor=white)](https://justlimorina.github.io/color-checker/)
 [![License](https://img.shields.io/github/license/justlimorina/color-checker?style=flat-square&color=1976D2)](LICENSE)
 [![PWA](https://img.shields.io/badge/PWA-Offline_Ready-5C6BC0?style=flat-square&logo=pwa&logoColor=white)](https://justlimorina.github.io/color-checker/)
-[![Design](https://img.shields.io/badge/UI_System-Material_You_MD3-6750A4?style=flat-square)](https://m3.material.io/)
+[![Design](https://img.shields.io/badge/UI_System-Material_3_Expressive-6750A4?style=flat-square)](https://m3.material.io/)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-0070F3?style=flat-square)](https://deepwiki.com/justlimorina/color-checker)
 [![Stars](https://img.shields.io/github/stars/justlimorina/color-checker?style=flat-square&color=F57C00)](https://github.com/justlimorina/color-checker/stargazers)
 [![Forks](https://img.shields.io/github/forks/justlimorina/color-checker?style=flat-square&color=7B1FA2)](https://github.com/justlimorina/color-checker/network/members)
 
-Bộ công cụ phân tích màu sắc, tạo theme và quản lý bảng màu chuyên nghiệp được xây dựng theo chuẩn Material Design 3 cùng nguyên lý màu sắc động Material You của Google. Hỗ trợ cài đặt hoàn chỉnh dưới dạng Progressive Web App (PWA) để chạy ngoại tuyến (offline). Dễ dàng tạo bảng màu hài hòa, kiểm tra độ tương phản theo chuẩn WCAG & APCA, mô phỏng mù màu, trích xuất màu từ ảnh và xuất mã nguồn sẵn sàng cho sản phẩm trên 9 nền tảng — tất cả thực hiện trực tiếp trên trình duyệt web.
+Bộ công cụ phân tích màu sắc, tạo theme và quản lý bảng màu chuyên nghiệp được xây dựng theo chuẩn **Material 3 Expressive (2025 spec)** cùng hiệu ứng lò xo CSS và trọn bộ font **Google Sans Flex + Google Sans Code**. Hỗ trợ cài đặt hoàn chỉnh dưới dạng Progressive Web App (PWA) để chạy ngoại tuyến (offline). Dễ dàng tạo bảng màu hài hòa, kiểm tra độ tương phản theo chuẩn WCAG & APCA, mô phỏng mù màu, trích xuất màu từ ảnh và xuất mã nguồn sẵn sàng cho sản phẩm trên 9 nền tảng — tất cả thực hiện trực tiếp trên trình duyệt web.
 
 ---
 
@@ -20,7 +20,7 @@ Limorina Color Checker được cấu trúc thành một bộ ứng dụng dạn
 
 | Công cụ | Đường dẫn | Mô tả |
 |---|---|---|
-| **Hub / Trang chủ** | `/index.html` | Giới thiệu với hiệu ứng chuyển động Material You và phím tắt mở nhanh toàn bộ công cụ. |
+| **Hub / Trang chủ** | `/index.html` | Bảng 5 cột màu tương tác kiểu Coolors (nhấn `Space` để đổi màu, khóa màu, nhấp để sao chép, thử seed trực tiếp), bộ sưu tập Trending Expressive Palettes và lưới công cụ bento phân nhóm tonal. |
 | **Generator & Bảng màu** | `/generator/` | Không gian làm việc đa tab: Kiểm tra 1 màu, Quản lý dự án, Phối màu thông minh & Lịch sử màu. |
 | **Trích xuất màu từ ảnh** | `/image-extractor/` | Trích xuất dải màu từ ảnh với chốt định vị (pins) tương tác trực tiếp trên canvas và thanh chế độ lọc màu. |
 | **Trình tạo Theme MD3** | `/md3-theme-creator/` | Tạo toàn bộ hệ thống biến màu Material Design 3 HCT cùng Cổng xuất mã nguồn đa nền tảng (9 định dạng). |
@@ -83,8 +83,9 @@ Không gian làm việc "4 trong 1" với điều hướng tab tiện lợi:
 
 ---
 
-### 3. 🎨 Trình tạo Theme MD3 & Cổng xuất mã nguồn (`/md3-theme-creator/`)
-- **Tạo hệ thống token MD3 đầy đủ:** Tự động tính toán trọn bộ mã màu Material Design 3 (Primary, Secondary, Tertiary, Surface, Surface Containers 1–5, Outline, Error, cùng toàn bộ các biến thể màu chữ on-colors tương ứng) bằng thuật toán HCT chuẩn từ thư viện `@material/material-color-utilities`.
+### 3. 🎨 Trình tạo Theme M3 Expressive & Cổng xuất mã nguồn (`/md3-theme-creator/`)
+- **Tạo hệ thống token M3 Expressive (2025 Spec) đầy đủ:** Tự động tính toán trọn bộ mã màu Material 3 Expressive (Primary, Secondary, Tertiary, các biến thể Fixed, Surface, Surface Containers Lowest–Highest, Outline, Error, cùng toàn bộ màu chữ on-colors tương ứng) bằng `SchemeExpressive` (`specVersion: '2025'`) từ thư viện `@material/material-color-utilities`.
+- **Cấp độ tương phản & Seed độc lập:** Chuyển đổi linh hoạt giữa 3 mức tương phản **Standard**, **Medium**, **High**, hoặc mở khóa ghi đè seed Secondary và Tertiary độc lập.
 - **Lưới trực quan hóa token:** Minh họa rõ ràng mối quan hệ giữa màu nền và màu chữ on-color tương ứng.
 - **Cổng xuất mã nguồn (Export Hub) hỗ trợ 9 định dạng tiêu chuẩn ngành:**
   1. **CSS Variables (`theme.css`):** Các biến `:root` CSS dùng ngay cho web.
@@ -125,11 +126,13 @@ Không gian làm việc "4 trong 1" với điều hướng tab tiện lợi:
 
 ---
 
-### 📱 Kiến trúc giao diện & Trải nghiệm người dùng
-- **Thanh điều hướng Desktop (Navigation Rail):** Bố cục thanh trượt bên cạnh tinh gọn, có icon rõ ràng, hiển thị trạng thái đang xem và chú thích nhanh (tooltip).
-- **Thanh tiêu đề & Drawer trên Mobile:** Thanh Top App Bar kèm Navigation Drawer mở mượt mà với hiệu ứng làm nhòa nền phía sau (`backdrop-filter`).
-- **Thanh điều hướng chân trang Mobile (Bottom Nav):** Thanh điều hướng gọn gàng có nhãn (Trang chủ, Tạo màu, Ảnh, Giao diện, Thêm), nhãn đã bản địa hóa và vùng chạm tối thiểu 48px.
-- **Hệ thống màu động toàn diện (Material You):** Toàn bộ giao diện (thanh điều hướng, thẻ, nút bấm, viền) tự động đổi màu theo màu chính đang chọn ở cả chế độ Sáng (Light) và Tối (Dark).
+### 📱 Kiến trúc giao diện Material 3 Expressive & Trải nghiệm người dùng
+- **Thanh điều hướng Desktop (Navigation Rail):** Thanh trượt bên cạnh tinh gọn, icon trạng thái active bật `FILL: 1`, bo góc morphing và chú thích nhanh (tooltip).
+- **Thanh tiêu đề & Drawer trên Mobile:** Modal Navigation Drawer với hiệu ứng xếp tầng mượt mà và lớp nền phủ scrim.
+- **Thanh điều hướng chân trang Mobile (Bottom Nav):** Thanh điều hướng gọn gàng có nhãn (Trang chủ, Tạo màu, Ảnh, Giao diện, Thêm), nhãn đã bản địa hóa, icon active `FILL: 1` và vùng chạm tối thiểu 48px.
+- **Thanh công cụ nổi (M3E Floating Toolbar):** Thanh pill mở rộng ngang neo ở góc màn hình giúp sao chép hoặc dán nhanh màu trong dự án vào ô nhập liệu ở mọi trang.
+- **Chuyển động lò xo & Shape Morphing:** Sử dụng đường cong lò xo không gian CSS `linear()`, chuyển đổi hiệu ứng mượt, nút bấm/tab biến hình bo góc khi nhấn hoặc chọn, cùng hệ thống 30 kiểu chữ baseline + emphasized.
+- **Hệ thống màu động `SchemeExpressive` (2025 Spec):** Toàn bộ giao diện (thanh điều hướng, thẻ, nút bấm, điểm nhấn) tự động đổi màu theo màu chính đang chọn ở cả chế độ Sáng (Light) và Tối (Dark).
 - **Hướng dẫn sử dụng tích hợp (User Guide Modal):** Bảng tra cứu tóm tắt các không gian màu (HEX, RGB, HSL, OKLCH, LAB), sắc độ (Tints, Shades, Tones) và các cấp độ chuẩn tiếp cận WCAG.
 - **Hỗ trợ 4 ngôn ngữ:** Thay đổi ngôn ngữ ngay tức thì không cần tải lại trang:
   - 🇬🇧 English (Tiếng Anh)
@@ -145,14 +148,14 @@ Không gian làm việc "4 trong 1" với điều hướng tab tiện lợi:
 | Thành phần | Công nghệ |
 |---|---|
 | **Cấu trúc** | HTML5 ngữ nghĩa & Kiến trúc Đa trang Mô-đun (Multi-Page Architecture) |
-| **Kiểu dáng** | Vanilla CSS3 với hệ thống Design Tokens & Phân cấp Typography Material Design 3 |
+| **Kiểu dáng** | Vanilla CSS3 với Design Tokens Material 3 Expressive, chuyển động lò xo CSS `linear()`, Shape Morphing & 30 kiểu chữ Emphasized |
 | **Logic xử lý** | JavaScript thuần dạng Module (ES Modules, ES2020+) |
-| **Hệ thống màu động** | Thư viện chính thức `@material/material-color-utilities` (Không gian màu HCT) |
+| **Hệ thống màu động** | Thư viện chính thức `@material/material-color-utilities` (`SchemeExpressive`, 2025 spec, không gian màu HCT) |
 | **Thành phần UI** | Thư viện Web Components chính thức `@material/web` của Google |
 | **Bộ đo tương phản** | Thuật toán độ chói tương đối WCAG 2.1 và thuật toán cảm nhận W3C APCA Beta 0.1.9 |
 | **Hút màu màn hình** | Native Browser EyeDropper API |
 | **PWA & Ngoại tuyến** | Service Worker (`sw.js`) & Web App Manifest (`manifest.json`) |
-| **Font & Biểu tượng** | Google Fonts (*Roboto*, *Roboto Slab*, *Roboto Mono*, *Material Symbols Rounded*) |
+| **Font & Biểu tượng** | Google Fonts (*Google Sans Flex*, *Google Sans Code*, *Material Symbols Rounded & Outlined*) |
 
 ---
 
@@ -185,19 +188,27 @@ color-checker/
 ├── css-gradient-generator/     # Trình tạo dải màu CSS Gradient
 │   ├── index.html              # Giao diện thiết kế Linear/Radial gradient
 │   └── script.js               # Điều khiển góc xoay & tạo mã CSS
+├── tests/                      # Unit test & kiểm thử trình duyệt headless Chrome (CDP)
 └── assets/                     # Tài nguyên dùng chung
-    ├── images/                 # Logo vector SVG
+    ├── images/                 # Logo vector SVG, ảnh mẫu và biểu tượng
     │   ├── amelia_logo.svg     # Favicon & biểu trưng
     │   ├── logo-black.svg      # Logo điều hướng (nền sáng)
     │   └── logo-white.svg      # Logo điều hướng (nền tối)
-    ├── styles.css              # Toàn bộ biến token MD3 & CSS responsive
+    ├── vendor/                 # Gói ES module tích hợp sẵn
+    │   ├── material-color-utilities.js
+    │   └── material-web.js
+    ├── styles.css              # Biến token M3 Expressive, lò xo CSS, morphing & responsive
     └── script/                 # Các mô-đun JavaScript dùng chung
         ├── config.js           # Từ điển đa ngôn ngữ (EN, VI, JA, ZH)
         ├── colornames.bestof.js# Tập dữ liệu 4.900+ tên màu tuyển chọn
         ├── projects.js         # Quản lý đa dự án, xuất nhập GPL/JSON, chia sẻ URL
         ├── utils.js            # Công thức toán màu (HEX, RGB, HSL, CMYK, OKLCH, OKLab, WCAG, APCA)
         └── shared/
-            └── layout.js       # Vỏ giao diện thích ứng (Nav Rail, Drawer, Bottom Nav, Nền động)
+            ├── layout.js       # Vỏ giao diện thích ứng (Nav Rail, Drawer, Bottom Nav, Floating Toolbar)
+            ├── m3-theme.js     # Bộ sinh theme & trích xuất token SchemeExpressive (2025 spec)
+            ├── nav-items.js    # Định nghĩa danh sách điều hướng đa ngôn ngữ
+            ├── landing.js      # Trang chủ tương tác kiểu Coolors & đổi màu trực tiếp
+            └── landing-palette.js # Bộ sưu tập bảng màu mẫu & thuật toán sinh màu hài hòa HCT
 ```
 
 ---
@@ -240,6 +251,8 @@ Bạn có thể tạo liên kết trực tiếp để chia sẻ trạng thái m�
   `https://justlimorina.github.io/color-checker/generator/?color=624E9A`
 - **Chia sẻ cả bảng màu:**  
   `https://justlimorina.github.io/color-checker/generator/?palette=624E9A,EADDFF,381E72,49454F,CAC4D0`
+- **Seed cho Trình tạo Theme MD3:**  
+  `https://justlimorina.github.io/color-checker/md3-theme-creator/?seed=624E9A`
 
 ---
 

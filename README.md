@@ -5,12 +5,12 @@
 [![Website](https://img.shields.io/badge/Website-Live_Demo-2E7D32?style=flat-square&logo=googlechrome&logoColor=white)](https://justlimorina.github.io/color-checker/)
 [![License](https://img.shields.io/github/license/justlimorina/color-checker?style=flat-square&color=1976D2)](LICENSE)
 [![PWA](https://img.shields.io/badge/PWA-Offline_Ready-5C6BC0?style=flat-square&logo=pwa&logoColor=white)](https://justlimorina.github.io/color-checker/)
-[![Design](https://img.shields.io/badge/UI_System-Material_You_MD3-6750A4?style=flat-square)](https://m3.material.io/)
+[![Design](https://img.shields.io/badge/UI_System-Material_3_Expressive-6750A4?style=flat-square)](https://m3.material.io/)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-0070F3?style=flat-square)](https://deepwiki.com/justlimorina/color-checker)
 [![Stars](https://img.shields.io/github/stars/justlimorina/color-checker?style=flat-square&color=F57C00)](https://github.com/justlimorina/color-checker/stargazers)
 [![Forks](https://img.shields.io/github/forks/justlimorina/color-checker?style=flat-square&color=7B1FA2)](https://github.com/justlimorina/color-checker/network/members)
 
-A modern, professional-grade color analysis, theme generation, and palette workstation built with Material Design 3 and Material You dynamic theming principles. Fully installable as a Progressive Web App (PWA) with offline support. Create harmonized palettes, check WCAG & APCA accessibility, simulate color blindness, extract colors from images, and export production-ready code across 9 platforms — all directly in your browser.
+A modern, professional-grade color analysis, theme generation, and palette workstation built with **Material 3 Expressive (2025 spec)** dynamic theming, CSS spring motion, and full **Google Sans Flex + Google Sans Code** typography. Fully installable as a Progressive Web App (PWA) with offline support. Create harmonized palettes, check WCAG & APCA accessibility, simulate color blindness, extract colors from images, and export production-ready code across 9 platforms — all directly in your browser.
 
 ---
 
@@ -20,7 +20,7 @@ Limorina Color Checker is structured as a unified modular suite comprising 6 ded
 
 | Tool | Route | Description |
 |---|---|---|
-| **Hub / Landing Page** | `/index.html` | Animated hero showcase and quick launchpad for all utilities. |
+| **Hub / Landing Page** | `/index.html` | Coolors-inspired 5-column interactive palette showcase (press `Space` to shuffle, lock colors, click to copy, apply seed live), curated Trending Expressive Palettes, and tonal bento launchpad. |
 | **Generator & Palette** | `/generator/` | Multi-tab workstation: Single Color Checker, Project Palettes, Smart Harmonizer & History. |
 | **Image Extractor** | `/image-extractor/` | Drag-and-drop image color extractor with draggable canvas pins and preset sliders. |
 | **MD3 Theme Builder** | `/md3-theme-creator/` | Material Design 3 dynamic token generator with a 9-target multi-language Export Hub. |
@@ -83,8 +83,9 @@ A 4-in-1 workspace equipped with tabbed navigation:
 
 ---
 
-### 3. 🎨 Material Design 3 Theme Builder & Export Hub (`/md3-theme-creator/`)
-- **Full MD3 Token Generation:** Computes a full suite of standard Material Design 3 color tokens (Primary, Secondary, Tertiary, Surface, Surface Containers Lowest–Highest, Outline, Error, and all associated On-colors) using the official `@material/material-color-utilities` HCT algorithm.
+### 3. 🎨 Material 3 Expressive Theme Builder & Export Hub (`/md3-theme-creator/`)
+- **Full M3 Expressive (2025 Spec) Token Generation:** Computes a complete Material 3 Expressive color system (Primary, Secondary, Tertiary, Fixed accents, Surface, Surface Containers Lowest–Highest, Outline, Error, and all associated On-colors) using `SchemeExpressive` (`specVersion: '2025'`) from `@material/material-color-utilities`.
+- **Contrast Levels & Independent Seeds:** Switch between **Standard**, **Medium**, and **High** contrast curves, or unlock independent Secondary and Tertiary seed overrides.
 - **Responsive Token Grid:** Visualizes token relationships with live background and text contrast pairs.
 - **Production Export Hub:** 9 export targets with syntax-highlighted preview, line counts, one-click copy, and file download:
   1. **CSS Variables (`theme.css`):** Ready-to-use `:root` custom properties.
@@ -124,11 +125,13 @@ A 4-in-1 workspace equipped with tabbed navigation:
 
 ---
 
-### 📱 Responsive Shell & Layout Architecture
-- **Desktop Navigation Rail:** Clean, collapsible side rail featuring icon shortcuts, dynamic active states, and quick tooltips.
-- **Mobile Top App Bar & Drawer:** Modal Navigation Drawer with backdrop blur (`backdrop-filter`) and smooth transition animations.
-- **Mobile Bottom Navigation Bar:** Compact labeled bottom navigation (Home, Generator, Image, Theme, More) with localized labels and 48px touch targets.
-- **Dynamic Theme Engine:** Real-time Material You dynamic theming that retints the entire interface (navigation, surfaces, buttons, highlights) to match the active primary color in both Light and Dark modes.
+### 📱 Material 3 Expressive Shell & Layout Architecture
+- **Desktop Navigation Rail:** Clean, collapsible side rail featuring `FILL: 1` active icon states, shape-morphing containers, and quick tooltips.
+- **Mobile Top App Bar & Drawer:** Modal Navigation Drawer with staggered cascade motion and scrim backdrop.
+- **Mobile Bottom Navigation Bar:** Compact labeled bottom navigation (Home, Generator, Image, Theme, More) with localized labels, `FILL: 1` active icons, and 48px touch targets.
+- **M3 Expressive Floating Toolbar:** Expandable quick-palette pill toolbar anchored in the corner for one-click swatch copying or pasting into active inputs across every page.
+- **Motion & Shape Morphing:** Powered by CSS `linear()` spatial springs, critically damped effects curves, button/tab shape morphing on press and selection, and a 30-style baseline + emphasized type scale.
+- **Dynamic Theme Engine:** Real-time `SchemeExpressive` (2025 spec) dynamic theming that retints the entire interface (navigation, surfaces, buttons, highlights) to match the active primary color in both Light and Dark modes.
 - **User Guide Modal:** Built-in cheat sheet explaining color formats (HEX, RGB, HSL, OKLCH, LAB), variations (Tints, Shades, Tones), and WCAG compliance standards.
 - **Multi-Language Support:** Instant runtime language switching across 4 languages:
   - 🇬🇧 English
@@ -144,14 +147,14 @@ A 4-in-1 workspace equipped with tabbed navigation:
 | Layer | Technology |
 |---|---|
 | **Structure** | Semantic HTML5 & Multi-Page Modular Architecture |
-| **Styling** | Vanilla CSS3 with Material Design 3 Design Tokens & Typography Hierarchy |
+| **Styling** | Vanilla CSS3 with Material 3 Expressive Design Tokens, CSS `linear()` Spring Motion, Shape Morphing & 30-Style Emphasized Type Scale |
 | **Logic** | Vanilla JavaScript (ES Modules, ES2020+) |
-| **Color Science** | Official `@material/material-color-utilities` (HCT Color Space) |
+| **Color Science** | Official `@material/material-color-utilities` (`SchemeExpressive`, 2025 spec, HCT Color Space) |
 | **Components** | Official `@material/web` Web Components |
 | **Accessibility Engines** | WCAG 2.1 relative luminance & W3C APCA Beta 0.1.9 algorithms |
 | **Screen Color Sampling** | Native Browser EyeDropper API |
 | **Offline & PWA** | Service Worker (`sw.js`) & Web App Manifest (`manifest.json`) |
-| **Typography** | Google Fonts (*Roboto*, *Roboto Slab*, *Roboto Mono*, *Material Symbols Rounded*) |
+| **Typography** | Google Fonts (*Google Sans Flex*, *Google Sans Code*, *Material Symbols Rounded & Outlined*) |
 
 ---
 
@@ -184,19 +187,27 @@ color-checker/
 ├── css-gradient-generator/     # CSS Gradient Generator
 │   ├── index.html              # Linear & radial gradient designer
 │   └── script.js               # Gradient angle slider & CSS code generator
+├── tests/                      # Unit & headless Chrome CDP smoke tests
 └── assets/                     # Shared static resources
-    ├── images/                 # SVG logos and icons
+    ├── images/                 # SVG logos, samples, and icons
     │   ├── amelia_logo.svg     # Favicon & brand mark
     │   ├── logo-black.svg      # Navigation logo (light theme)
     │   └── logo-white.svg      # Navigation logo (dark theme)
-    ├── styles.css              # Global MD3 design tokens, components & responsive styles
+    ├── vendor/                 # Vendored ES module bundles
+    │   ├── material-color-utilities.js
+    │   └── material-web.js
+    ├── styles.css              # Global M3 Expressive tokens, springs, morphing & responsive styles
     └── script/                 # Shared JavaScript modules
         ├── config.js           # Multi-language localization dictionaries (EN, VI, JA, ZH)
         ├── colornames.bestof.js# Curated 4,900+ color names dataset
         ├── projects.js         # Multi-project manager, GPL/JSON import/export, URL sharing
         ├── utils.js            # Color math (HEX, RGB, HSL, CMYK, OKLCH, OKLab, WCAG, APCA)
         └── shared/
-            └── layout.js       # Responsive shell (Nav Rail, Drawer, Bottom Nav, Theming)
+            ├── layout.js       # Responsive shell (Nav Rail, Drawer, Bottom Nav, Floating Toolbar)
+            ├── m3-theme.js     # SchemeExpressive (2025 spec) theme & token extractor
+            ├── nav-items.js    # Localized navigation items definition
+            ├── landing.js      # Coolors-inspired interactive homepage & palette shuffler
+            └── landing-palette.js # Curated presets & HCT harmonious palette generator
 ```
 
 ---
@@ -239,6 +250,8 @@ You can deep-link into the application and share specific color states using URL
   `https://justlimorina.github.io/color-checker/generator/?color=624E9A`
 - **Shared Palette:**  
   `https://justlimorina.github.io/color-checker/generator/?palette=624E9A,EADDFF,381E72,49454F,CAC4D0`
+- **MD3 Theme Builder Seed:**  
+  `https://justlimorina.github.io/color-checker/md3-theme-creator/?seed=624E9A`
 
 ---
 
