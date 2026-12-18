@@ -12,3 +12,8 @@ for (const token of [
 
 assert.ok(!css.includes(':has('), 'no :has() page overrides');
 assert.ok(!css.includes('M3 Expressive layer'), 'appended layer removed');
+
+const landingHtml = readFileSync('index.html', 'utf8');
+assert.ok(!/<style[\s>]/.test(landingHtml), 'index.html has no inline style');
+assert.ok(landingHtml.includes('id="paletteSwatches"'));
+assert.ok(!/class="palette-swatch"[^>]*>[0-9A-F]{6}</i.test(landingHtml), 'no hardcoded swatches');
