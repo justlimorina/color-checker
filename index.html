@@ -9,12 +9,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,300..800,0..100&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&display=swap"
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles.css">
     <meta name="description"
-        content="Advanced Material Design 3 color analysis suite. Featuring HCT palettes, color blindness simulation, custom contrast check, and UI prototyping.">
+        content="Advanced Material Design 3 Expressive color analysis suite. Featuring live palette shuffling, HCT palettes, color blindness simulation, custom contrast check, and UI prototyping.">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#624E9A">
     <link rel="apple-touch-icon" href="assets/images/amelia_logo.svg">
@@ -32,56 +32,89 @@
 
 <body>
     <main class="md-main md-main--landing">
-        <!-- Hero Section -->
+        <!-- Coolors-Inspired Hero Section -->
         <section class="landing-hero">
-          <div class="landing-copy">
-            <p class="landing-eyebrow">Limorina Color Checker</p>
-            <h1 class="landing-title"><span data-i18n="landing_hero_title">Build beautiful palettes with Material
-                    You</span></h1>
-            <p class="landing-desc" data-i18n="landing_hero_desc">Create harmonized palettes, check WCAG/APCA contrast,
-                extract colors from images, and build Material Design 3 themes — all in one place.</p>
-            <div class="landing-actions">
-                <md-filled-button onclick="window.location.href='./generator/'">
-                    <md-icon slot="icon">auto_awesome</md-icon>
-                    <span data-i18n="landing_start_btn">Get started</span>
-                </md-filled-button>
-                <md-outlined-button onclick="window.location.href='./md3-theme-creator/'">
-                    <md-icon slot="icon">palette</md-icon>
-                    <span data-i18n="theme_builder">MD3 Theme Builder</span>
-                </md-outlined-button>
+            <div class="landing-copy">
+                <p class="landing-eyebrow">
+                    <span class="landing-seed-dot" aria-hidden="true"></span>
+                    <span data-i18n="landing_eyebrow_badge">Material 3 Expressive · 2025</span>
+                </p>
+                <h1 class="landing-title"><span data-i18n="landing_hero_title">The Super Fast Color Tools Suite!</span></h1>
+                <p class="landing-desc" data-i18n="landing_hero_desc">Create harmonized palettes, check WCAG/APCA contrast,
+                    extract colors from images, and build Material Design 3 themes in seconds.</p>
+                <div class="landing-actions">
+                    <md-filled-button onclick="window.location.href='./generator/'">
+                        <md-icon slot="icon">auto_awesome</md-icon>
+                        <span data-i18n="landing_start_btn">Start the Generator</span>
+                    </md-filled-button>
+                    <md-filled-tonal-button onclick="window.location.href='./md3-theme-creator/'">
+                        <md-icon slot="icon">palette</md-icon>
+                        <span data-i18n="theme_builder">MD3 Theme Builder</span>
+                    </md-filled-tonal-button>
+                </div>
+                <button type="button" class="landing-space-hint" id="heroSpaceHint">
+                    <kbd>Space</kbd>
+                    <span data-i18n="landing_space_hint">Press Space to shuffle</span>
+                </button>
             </div>
-          </div>
-          <div class="palette-showcase" id="paletteShowcase" role="group"
-               data-i18n-aria-label="landing_palette_aria">
-            <div class="palette-swatches" id="paletteSwatches"></div>
-            <div class="palette-caption">
-              <strong data-i18n="landing_palette_caption">Live tokens from your seed color</strong>
-              <span class="material-symbols-rounded" aria-hidden="true">palette</span>
+
+            <div class="palette-showcase" id="paletteShowcase" role="group"
+                data-i18n-aria-label="landing_palette_aria">
+                <div class="palette-swatches" id="paletteSwatches"></div>
+                <div class="palette-toolbar">
+                    <div class="palette-toolbar-group">
+                        <button type="button" class="palette-tool-btn palette-tool-btn--primary" id="heroShuffleBtn">
+                            <span class="material-symbols-rounded" aria-hidden="true">shuffle</span>
+                            <span data-i18n="landing_shuffle_btn">Shuffle</span>
+                        </button>
+                        <button type="button" class="palette-tool-btn" id="heroM3TokensBtn">
+                            <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+                            <span data-i18n="landing_mode_tokens">M3 Tokens</span>
+                        </button>
+                    </div>
+                    <a href="./generator/" class="palette-tool-btn palette-tool-btn--tonal" id="heroOpenGenBtn">
+                        <span data-i18n="landing_open_generator">Open in Generator</span>
+                        <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
+                    </a>
+                </div>
             </div>
-          </div>
         </section>
 
-        <!-- Features Grid -->
+        <!-- Coolors-Inspired Trending Palettes -->
+        <section class="trending-section">
+            <div class="features-section-header">
+                <h2 data-i18n="landing_trending_title">Trending Expressive Palettes</h2>
+                <p data-i18n="landing_trending_desc">Click any palette to preview live Material 3 Expressive theming across the page.</p>
+            </div>
+            <div class="trending-grid" id="trendingPalettesGrid"></div>
+        </section>
+
+        <!-- Ecosystem Bento Grid -->
         <section class="features-section">
             <div class="features-section-header">
-                <h2 data-i18n="landing_features_title">Explore our utilities</h2>
+                <h2 data-i18n="landing_features_title">Explore Our Utilities</h2>
                 <p data-i18n="landing_features_desc">Tools designed for designers and developers who care about color.</p>
             </div>
             <div class="features-grid">
-                <a href="./generator/" class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <span class="material-symbols-rounded" style="font-size: 24px;">auto_awesome</span>
+                <a href="./generator/" class="feature-card feature-card--primary">
+                    <div class="feature-card-top">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+                        </div>
+                        <span class="material-symbols-rounded feature-card-arrow" aria-hidden="true">arrow_outward</span>
                     </div>
                     <div class="feature-card-content">
                         <h3 data-i18n="smart_palette">Generator & Palette</h3>
-                        <p data-i18n="generator_desc">Generate harmonized color palettes with smart rules and lock your
-                            favorites.</p>
+                        <p data-i18n="generator_desc">Generate harmonized color palettes with smart rules and lock your favorites.</p>
                     </div>
                 </a>
 
-                <a href="./image-extractor/" class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <span class="material-symbols-rounded" style="font-size: 24px;">image_search</span>
+                <a href="./image-extractor/" class="feature-card feature-card--tertiary">
+                    <div class="feature-card-top">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-rounded" aria-hidden="true">image_search</span>
+                        </div>
+                        <span class="material-symbols-rounded feature-card-arrow" aria-hidden="true">arrow_outward</span>
                     </div>
                     <div class="feature-card-content">
                         <h3 data-i18n="image_extractor">Image Extractor</h3>
@@ -89,9 +122,12 @@
                     </div>
                 </a>
 
-                <a href="./md3-theme-creator/" class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <span class="material-symbols-rounded" style="font-size: 24px;">palette</span>
+                <a href="./md3-theme-creator/" class="feature-card feature-card--secondary">
+                    <div class="feature-card-top">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-rounded" aria-hidden="true">palette</span>
+                        </div>
+                        <span class="material-symbols-rounded feature-card-arrow" aria-hidden="true">arrow_outward</span>
                     </div>
                     <div class="feature-card-content">
                         <h3 data-i18n="theme_builder">MD3 Theme Builder</h3>
@@ -99,9 +135,12 @@
                     </div>
                 </a>
 
-                <a href="./contrast-checker/" class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <span class="material-symbols-rounded" style="font-size: 24px;">contrast</span>
+                <a href="./contrast-checker/" class="feature-card feature-card--primary">
+                    <div class="feature-card-top">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-rounded" aria-hidden="true">contrast</span>
+                        </div>
+                        <span class="material-symbols-rounded feature-card-arrow" aria-hidden="true">arrow_outward</span>
                     </div>
                     <div class="feature-card-content">
                         <h3 data-i18n="custom_contrast">Contrast Checker</h3>
@@ -109,9 +148,12 @@
                     </div>
                 </a>
 
-                <a href="./matrix/" class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <span class="material-symbols-rounded" style="font-size: 24px;">grid_on</span>
+                <a href="./matrix/" class="feature-card feature-card--tertiary">
+                    <div class="feature-card-top">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-rounded" aria-hidden="true">grid_on</span>
+                        </div>
+                        <span class="material-symbols-rounded feature-card-arrow" aria-hidden="true">arrow_outward</span>
                     </div>
                     <div class="feature-card-content">
                         <h3 data-i18n="contrast_matrix">Contrast Matrix</h3>
@@ -119,13 +161,16 @@
                     </div>
                 </a>
 
-                <a href="./css-gradient-generator/" class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <span class="material-symbols-rounded" style="font-size: 24px;">gradient</span>
+                <a href="./css-gradient-generator/" class="feature-card feature-card--secondary">
+                    <div class="feature-card-top">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-rounded" aria-hidden="true">gradient</span>
+                        </div>
+                        <span class="material-symbols-rounded feature-card-arrow" aria-hidden="true">arrow_outward</span>
                     </div>
                     <div class="feature-card-content">
                         <h3 data-i18n="gradient_generator">Gradient Generator</h3>
-                        <p>Generate beautiful CSS gradients and copy clean, ready-to-use code.</p>
+                        <p data-i18n="gradient_desc">Generate beautiful CSS gradients and copy clean, ready-to-use code.</p>
                     </div>
                 </a>
             </div>
@@ -137,6 +182,8 @@
                     href="https://opensource.org/license/mit/" target="_blank">MIT License</a>.</span>
         </footer>
     </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script type="module" src="./assets/vendor/material-web.js"></script>
     <script type="module">

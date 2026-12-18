@@ -1066,7 +1066,7 @@ function exportPaletteImage() {
         ctx.fillStyle = `#${hex}`;
         ctx.fillRect(i * stripWidth, 0, stripWidth, 230);
         ctx.fillStyle = '#333333';
-        ctx.font = 'bold 20px "Roboto Slab", serif';
+        ctx.font = 'bold 20px "Google Sans Code", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(`#${hex}`, i * stripWidth + stripWidth / 2, 270);
     });

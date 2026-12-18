@@ -1,4 +1,4 @@
-const CACHE_NAME = 'color-checker-v16';
+const CACHE_NAME = 'color-checker-v17';
 const ASSETS = [
     './',
     'index.html',
@@ -19,6 +19,7 @@ const ASSETS = [
     'assets/script/utils.js',
     'assets/script/colornames.bestof.js',
     'assets/script/shared/layout.js',
+    'assets/script/shared/m3-theme.js',
     'assets/script/shared/nav-items.js',
     'assets/script/shared/landing-palette.js',
     'assets/script/shared/landing.js',

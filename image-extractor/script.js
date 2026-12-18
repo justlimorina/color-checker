@@ -329,7 +329,7 @@ function attachEvents() {
                 ctxExp.fillStyle = `#${pin.hex}`;
                 ctxExp.fillRect(i * stripWidth, 0, stripWidth, 230);
                 ctxExp.fillStyle = '#333333';
-                ctxExp.font = 'bold 20px "Roboto Slab", serif';
+                ctxExp.font = 'bold 20px "Google Sans Code", monospace';
                 ctxExp.textAlign = 'center';
                 ctxExp.fillText(`#${pin.hex}`, i * stripWidth + stripWidth / 2, 270);
             });
@@ -571,7 +571,7 @@ function renderWorkspace() {
                 <div class="swatch-circle-badge" style="background-color: #${pin.hex};">${i + 1}</div>
                 <div class="hex-wrapper" style="width: 86px; height: 30px; margin: 0; padding: 0 6px;">
                     <span>#</span>
-                    <input type="text" readonly value="${pin.hex}" style="width: 58px; font-size: 0.88rem; font-family: 'Roboto Mono', monospace; font-weight: 700; background: transparent; border: none; color: inherit; cursor: pointer;">
+                    <input type="text" readonly value="${pin.hex}" style="width: 58px; font-size: 0.88rem; font-family: var(--font-mono); font-weight: 700; background: transparent; border: none; color: inherit; cursor: pointer;">
                 </div>
                 <span style="flex: 1; font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 2px;">${colorName}</span>
                 <button type="button" class="icon-button small-btn copy-pin-btn" title="Copy HEX" style="border: none; background: transparent; cursor: pointer; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: var(--md-sys-color-on-surface-variant);">
@@ -907,21 +907,21 @@ function exportPhotoPaletteCard() {
 
         // Hex Code
         cx.fillStyle = isDark ? '#E6E1E5' : '#1C1B1F';
-        cx.font = 'bold 15px "Roboto Mono", monospace';
+        cx.font = 'bold 15px "Google Sans Code", monospace';
         cx.textAlign = 'center';
         cx.fillText(`#${pin.hex}`, sx + swatchW / 2, swatchY + swatchH - 16);
 
         // Color Name
         const name = ColorUtils.getColorName(pin.hex);
         cx.fillStyle = isDark ? '#CAC4D0' : '#49454F';
-        cx.font = '12px "Roboto", sans-serif';
+        cx.font = '12px "Google Sans Flex", sans-serif';
         cx.fillText(name.length > 15 ? name.slice(0, 13) + '...' : name, sx + swatchW / 2, swatchY + swatchH + 2);
     });
 
     // Branding Footer
     const footerY = exportH - padding;
     cx.fillStyle = isDark ? '#938F99' : '#79747E';
-    cx.font = '500 14px "Roboto", sans-serif';
+    cx.font = '500 14px "Google Sans Flex", sans-serif';
     cx.textAlign = 'left';
     cx.fillText('Limorina Color Checker • Photo Palette Card', padding, footerY);
 

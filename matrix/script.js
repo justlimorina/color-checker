@@ -153,7 +153,7 @@ function renderContrastMatrix() {
     colors.forEach(c => {
         const rgb = ColorUtils.hexToRgb(c);
         const l = ColorUtils.getLuminance(rgb.r, rgb.g, rgb.b);
-        html += `<th style="background-color: #${c}; color: ${l < 0.5 ? '#fff' : '#000'}; border: 1px solid rgba(128,128,128,0.2); font-family: monospace;">#${c}</th>`;
+        html += `<th style="background-color: #${c}; color: ${l < 0.5 ? '#fff' : '#000'}; border: 1px solid rgba(128,128,128,0.2); font-family: var(--font-mono);">#${c}</th>`;
     });
     html += '</tr></thead><tbody>';
     
@@ -162,7 +162,7 @@ function renderContrastMatrix() {
     colors.forEach(bg => {
         const bgRgb = ColorUtils.hexToRgb(bg);
         const bgL = ColorUtils.getLuminance(bgRgb.r, bgRgb.g, bgRgb.b);
-        html += `<tr><th style="background-color: #${bg}; color: ${bgL < 0.5 ? '#fff' : '#000'}; border: 1px solid rgba(128,128,128,0.2); font-family: monospace;">#${bg}</th>`;
+        html += `<tr><th style="background-color: #${bg}; color: ${bgL < 0.5 ? '#fff' : '#000'}; border: 1px solid rgba(128,128,128,0.2); font-family: var(--font-mono);">#${bg}</th>`;
         
         colors.forEach(fg => {
             if (bg === fg) {

@@ -68,8 +68,8 @@ async function dispatchFetch(sw, request) {
   return responsePromise;
 }
 
-assert.ok(source.includes("'color-checker-v16'"), 'cache bumped to v16');
-assert.ok(!source.includes("'color-checker-v15'"));
+assert.ok(source.includes("'color-checker-v17'"), 'cache bumped to v17');
+assert.ok(!source.includes("'color-checker-v16'"));
 
 {
   const cssUrl = 'http://localhost/assets/styles.css';

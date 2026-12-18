@@ -1,7 +1,7 @@
 import { ColorUtils } from '../assets/script/utils.js';
 import { translations } from '../assets/script/config.js';
 import { initLayout, layoutState } from '../assets/script/shared/layout.js';
-import { themeFromSourceColor, argbFromHex, hexFromArgb, TonalPalette } from '../assets/vendor/material-color-utilities.js';
+import { createExpressiveScheme, createCustomExpressiveScheme, extractColorTokens } from '../assets/script/shared/m3-theme.js';
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlSeed = urlParams.get('seed') || urlParams.get('primary') || urlParams.get('color');
@@ -303,108 +303,36 @@ function renderAll() {
 }
 
 function updateDynamicTheme() {
-    const primaryArgb = argbFromHex('#' + state.hex);
-    const theme = themeFromSourceColor(primaryArgb);
     const isDark = layoutState.theme === 'dark';
+    let contrastLevel = 0.0;
+    if (state.contrast === 'medium') contrastLevel = 0.5;
+    if (state.contrast === 'high') contrastLevel = 1.0;
 
-    // Check independent seeds
-    let secPalette = theme.palettes.secondary;
-    let terPalette = theme.palettes.tertiary;
-
+    let scheme;
     if (state.customSeeds) {
         try {
-            secPalette = TonalPalette.fromInt(argbFromHex('#' + state.secondary));
-            terPalette = TonalPalette.fromInt(argbFromHex('#' + state.tertiary));
+            scheme = createCustomExpressiveScheme(state.hex, {
+                secondaryHex: state.secondary,
+                tertiaryHex: state.tertiary,
+                dark: isDark,
+                contrastLevel
+            });
         } catch (e) {
             console.warn('Could not parse independent seeds:', e);
+            scheme = createExpressiveScheme(state.hex, { dark: isDark, contrastLevel });
         }
+    } else {
+        scheme = createExpressiveScheme(state.hex, { dark: isDark, contrastLevel });
     }
 
-    const priPalette = theme.palettes.primary;
-    const neutralPalette = theme.palettes.neutral;
-    const neutralVariant = theme.palettes.neutralVariant;
-    const errorPalette = theme.palettes.error;
-
-    // Contrast adjustments
-    let toneOffset = 0;
-    if (state.contrast === 'medium') toneOffset = isDark ? 8 : -8;
-    if (state.contrast === 'high') toneOffset = isDark ? 16 : -16;
-
+    const tokens = extractColorTokens(scheme);
     const setProp = (name, val) => {
         document.documentElement.style.setProperty(name, val);
         document.body.style.setProperty(name, val);
     };
 
-    if (!isDark) {
-        setProp('--md-sys-color-primary', hexFromArgb(priPalette.tone(Math.max(10, Math.min(90, 40 + toneOffset)))));
-        setProp('--md-sys-color-on-primary', hexFromArgb(priPalette.tone(100)));
-        setProp('--md-sys-color-primary-container', hexFromArgb(priPalette.tone(90)));
-        setProp('--md-sys-color-on-primary-container', hexFromArgb(priPalette.tone(10)));
-
-        setProp('--md-sys-color-secondary', hexFromArgb(secPalette.tone(Math.max(10, Math.min(90, 40 + toneOffset)))));
-        setProp('--md-sys-color-on-secondary', hexFromArgb(secPalette.tone(100)));
-        setProp('--md-sys-color-secondary-container', hexFromArgb(secPalette.tone(90)));
-        setProp('--md-sys-color-on-secondary-container', hexFromArgb(secPalette.tone(10)));
-
-        setProp('--md-sys-color-tertiary', hexFromArgb(terPalette.tone(Math.max(10, Math.min(90, 40 + toneOffset)))));
-        setProp('--md-sys-color-on-tertiary', hexFromArgb(terPalette.tone(100)));
-        setProp('--md-sys-color-tertiary-container', hexFromArgb(terPalette.tone(90)));
-        setProp('--md-sys-color-on-tertiary-container', hexFromArgb(terPalette.tone(10)));
-
-        setProp('--md-sys-color-error', hexFromArgb(errorPalette.tone(40)));
-        setProp('--md-sys-color-on-error', hexFromArgb(errorPalette.tone(100)));
-        setProp('--md-sys-color-error-container', hexFromArgb(errorPalette.tone(90)));
-        setProp('--md-sys-color-on-error-container', hexFromArgb(errorPalette.tone(10)));
-
-        setProp('--md-sys-color-background', hexFromArgb(neutralPalette.tone(98)));
-        setProp('--md-sys-color-on-background', hexFromArgb(neutralPalette.tone(10)));
-        setProp('--md-sys-color-surface', hexFromArgb(neutralPalette.tone(98)));
-        setProp('--md-sys-color-on-surface', hexFromArgb(neutralPalette.tone(10)));
-        setProp('--md-sys-color-surface-variant', hexFromArgb(neutralVariant.tone(90)));
-        setProp('--md-sys-color-on-surface-variant', hexFromArgb(neutralVariant.tone(30)));
-        setProp('--md-sys-color-outline', hexFromArgb(neutralVariant.tone(50)));
-        setProp('--md-sys-color-outline-variant', hexFromArgb(neutralVariant.tone(80)));
-
-        setProp('--md-sys-color-surface-container-lowest', hexFromArgb(neutralPalette.tone(100)));
-        setProp('--md-sys-color-surface-container-low', hexFromArgb(neutralPalette.tone(96)));
-        setProp('--md-sys-color-surface-container', hexFromArgb(neutralPalette.tone(94)));
-        setProp('--md-sys-color-surface-container-high', hexFromArgb(neutralPalette.tone(92)));
-        setProp('--md-sys-color-surface-container-highest', hexFromArgb(neutralPalette.tone(90)));
-    } else {
-        setProp('--md-sys-color-primary', hexFromArgb(priPalette.tone(Math.max(10, Math.min(90, 80 + toneOffset)))));
-        setProp('--md-sys-color-on-primary', hexFromArgb(priPalette.tone(20)));
-        setProp('--md-sys-color-primary-container', hexFromArgb(priPalette.tone(30)));
-        setProp('--md-sys-color-on-primary-container', hexFromArgb(priPalette.tone(90)));
-
-        setProp('--md-sys-color-secondary', hexFromArgb(secPalette.tone(Math.max(10, Math.min(90, 80 + toneOffset)))));
-        setProp('--md-sys-color-on-secondary', hexFromArgb(secPalette.tone(20)));
-        setProp('--md-sys-color-secondary-container', hexFromArgb(secPalette.tone(30)));
-        setProp('--md-sys-color-on-secondary-container', hexFromArgb(secPalette.tone(90)));
-
-        setProp('--md-sys-color-tertiary', hexFromArgb(terPalette.tone(Math.max(10, Math.min(90, 80 + toneOffset)))));
-        setProp('--md-sys-color-on-tertiary', hexFromArgb(terPalette.tone(20)));
-        setProp('--md-sys-color-tertiary-container', hexFromArgb(terPalette.tone(30)));
-        setProp('--md-sys-color-on-tertiary-container', hexFromArgb(terPalette.tone(90)));
-
-        setProp('--md-sys-color-error', hexFromArgb(errorPalette.tone(80)));
-        setProp('--md-sys-color-on-error', hexFromArgb(errorPalette.tone(20)));
-        setProp('--md-sys-color-error-container', hexFromArgb(errorPalette.tone(30)));
-        setProp('--md-sys-color-on-error-container', hexFromArgb(errorPalette.tone(90)));
-
-        setProp('--md-sys-color-background', hexFromArgb(neutralPalette.tone(6)));
-        setProp('--md-sys-color-on-background', hexFromArgb(neutralPalette.tone(90)));
-        setProp('--md-sys-color-surface', hexFromArgb(neutralPalette.tone(6)));
-        setProp('--md-sys-color-on-surface', hexFromArgb(neutralPalette.tone(90)));
-        setProp('--md-sys-color-surface-variant', hexFromArgb(neutralVariant.tone(30)));
-        setProp('--md-sys-color-on-surface-variant', hexFromArgb(neutralVariant.tone(80)));
-        setProp('--md-sys-color-outline', hexFromArgb(neutralVariant.tone(60)));
-        setProp('--md-sys-color-outline-variant', hexFromArgb(neutralVariant.tone(30)));
-
-        setProp('--md-sys-color-surface-container-lowest', hexFromArgb(neutralPalette.tone(4)));
-        setProp('--md-sys-color-surface-container-low', hexFromArgb(neutralPalette.tone(10)));
-        setProp('--md-sys-color-surface-container', hexFromArgb(neutralPalette.tone(12)));
-        setProp('--md-sys-color-surface-container-high', hexFromArgb(neutralPalette.tone(17)));
-        setProp('--md-sys-color-surface-container-highest', hexFromArgb(neutralPalette.tone(22)));
+    for (const [prop, val] of Object.entries(tokens)) {
+        setProp(prop, val);
     }
 }
 
@@ -470,7 +398,7 @@ function renderThemeBuilder() {
         
         const valSpan = document.createElement('span');
         valSpan.style.fontSize = '11px';
-        valSpan.style.fontFamily = 'monospace';
+        valSpan.style.fontFamily = 'var(--font-mono)';
         valSpan.style.opacity = '0.9';
         valSpan.textContent = val;
         

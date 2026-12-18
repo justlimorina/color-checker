@@ -1,5 +1,5 @@
 import { translations } from '../config.js';
-import { themeFromSourceColor, argbFromHex, hexFromArgb } from '../../vendor/material-color-utilities.js';
+import { createExpressiveScheme, extractColorTokens } from './m3-theme.js';
 import { ColorUtils } from '../utils.js';
 import { ProjectManager } from '../projects.js';
 import { NAV_ITEMS, BOTTOM_NAV_KEYS, navHref } from './nav-items.js';
@@ -272,10 +272,10 @@ export function initLayout(activePageKey) {
                     <section class="guide-section mt-m">
                         <h3 class="title-small" data-i18n="shortcuts_title">4. Keyboard Shortcuts</h3>
                         <ul class="guide-list">
-                            <li><kbd style="padding: 2px 6px; border-radius: 4px; border: 1px solid var(--md-sys-color-outline); font-family: monospace;">?</kbd> : <span>Toggle User Guide & Shortcuts</span></li>
-                            <li><kbd style="padding: 2px 6px; border-radius: 4px; border: 1px solid var(--md-sys-color-outline); font-family: monospace;">D</kbd> : <span>Toggle Dark / Light Mode</span></li>
-                            <li><kbd style="padding: 2px 6px; border-radius: 4px; border: 1px solid var(--md-sys-color-outline); font-family: monospace;">C</kbd> : <span>Copy Active HEX Color</span></li>
-                            <li><kbd style="padding: 2px 6px; border-radius: 4px; border: 1px solid var(--md-sys-color-outline); font-family: monospace;">Space</kbd> : <span>Generate Palette (in Generator)</span></li>
+                            <li><kbd style="padding: 2px 6px; border-radius: 4px; border: 1px solid var(--md-sys-color-outline); font-family: var(--font-mono);">?</kbd> : <span>Toggle User Guide & Shortcuts</span></li>
+                            <li><kbd style="padding: 2px 6px; border-radius: 4px; border: 1px solid var(--md-sys-color-outline); font-family: var(--font-mono);">D</kbd> : <span>Toggle Dark / Light Mode</span></li>
+                            <li><kbd style="padding: 2px 6px; border-radius: 4px; border: 1px solid var(--md-sys-color-outline); font-family: var(--font-mono);">C</kbd> : <span>Copy Active HEX Color</span></li>
+                            <li><kbd style="padding: 2px 6px; border-radius: 4px; border: 1px solid var(--md-sys-color-outline); font-family: var(--font-mono);">Space</kbd> : <span>Generate Palette (in Generator)</span></li>
                         </ul>
                     </section>
                 </div>
@@ -307,18 +307,16 @@ export function initLayout(activePageKey) {
 
 export function applyColorTheme(hex) {
     const isDark = document.body.classList.contains('dark-mode') || document.body.classList.contains('dark-theme') || document.documentElement.classList.contains('dark-mode') || document.documentElement.classList.contains('dark-theme');
-    const sourceArgb = argbFromHex(`#${hex}`);
-    const theme = themeFromSourceColor(sourceArgb);
-    const scheme = isDark ? theme.schemes.dark : theme.schemes.light;
-    const palettes = theme.palettes;
+    const scheme = createExpressiveScheme(hex, { dark: isDark });
+    const tokens = extractColorTokens(scheme);
 
     const setProp = (name, val) => {
         document.documentElement.style.setProperty(name, val);
     };
-    
+
     // Set base hex
     setProp('--primary', `#${hex}`);
-    
+
     // Generate and set tints and shades
     const rgb = ColorUtils.hexToRgb(hex);
     const weights = [10, 20, 30, 40, 50, 60, 70, 80, 90];
@@ -329,58 +327,15 @@ export function applyColorTheme(hex) {
         setProp(`--primary-shade-${w}`, `#${ColorUtils.rgbToHex(shadeRgb.r, shadeRgb.g, shadeRgb.b)}`);
     });
 
-    // Set M3 System Colors
-    setProp('--md-sys-color-primary', hexFromArgb(scheme.primary));
-    setProp('--md-sys-color-on-primary', hexFromArgb(scheme.onPrimary));
-    setProp('--md-sys-color-primary-container', hexFromArgb(scheme.primaryContainer));
-    setProp('--md-sys-color-on-primary-container', hexFromArgb(scheme.onPrimaryContainer));
-    
-    setProp('--md-sys-color-secondary', hexFromArgb(scheme.secondary));
-    setProp('--md-sys-color-on-secondary', hexFromArgb(scheme.onSecondary));
-    setProp('--md-sys-color-secondary-container', hexFromArgb(scheme.secondaryContainer));
-    setProp('--md-sys-color-on-secondary-container', hexFromArgb(scheme.onSecondaryContainer));
-
-    setProp('--md-sys-color-tertiary', hexFromArgb(scheme.tertiary));
-    setProp('--md-sys-color-on-tertiary', hexFromArgb(scheme.onTertiary));
-    setProp('--md-sys-color-tertiary-container', hexFromArgb(scheme.tertiaryContainer));
-    setProp('--md-sys-color-on-tertiary-container', hexFromArgb(scheme.onTertiaryContainer));
-
-    setProp('--md-sys-color-error', hexFromArgb(scheme.error));
-    setProp('--md-sys-color-on-error', hexFromArgb(scheme.onError));
-    setProp('--md-sys-color-error-container', hexFromArgb(scheme.errorContainer));
-    setProp('--md-sys-color-on-error-container', hexFromArgb(scheme.onErrorContainer));
-
-    setProp('--md-sys-color-background', hexFromArgb(scheme.background));
-    setProp('--md-sys-color-on-background', hexFromArgb(scheme.onBackground));
-    setProp('--md-sys-color-surface', hexFromArgb(scheme.surface));
-    setProp('--md-sys-color-on-surface', hexFromArgb(scheme.onSurface));
-    setProp('--md-sys-color-surface-variant', hexFromArgb(scheme.surfaceVariant));
-    setProp('--md-sys-color-on-surface-variant', hexFromArgb(scheme.onSurfaceVariant));
-
-    setProp('--md-sys-color-outline', hexFromArgb(scheme.outline));
-    setProp('--md-sys-color-outline-variant', hexFromArgb(scheme.outlineVariant));
-    setProp('--md-sys-color-inverse-surface', hexFromArgb(scheme.inverseSurface));
-    setProp('--md-sys-color-inverse-on-surface', hexFromArgb(scheme.inverseOnSurface));
-    setProp('--md-sys-color-inverse-primary', hexFromArgb(scheme.inversePrimary));
-
-    if (!isDark) {
-        setProp('--md-sys-color-surface-container-lowest', hexFromArgb(palettes.neutral.tone(100)));
-        setProp('--md-sys-color-surface-container-low', hexFromArgb(palettes.neutral.tone(96)));
-        setProp('--md-sys-color-surface-container', hexFromArgb(palettes.neutral.tone(94)));
-        setProp('--md-sys-color-surface-container-high', hexFromArgb(palettes.neutral.tone(92)));
-        setProp('--md-sys-color-surface-container-highest', hexFromArgb(palettes.neutral.tone(90)));
-    } else {
-        setProp('--md-sys-color-surface-container-lowest', hexFromArgb(palettes.neutral.tone(4)));
-        setProp('--md-sys-color-surface-container-low', hexFromArgb(palettes.neutral.tone(10)));
-        setProp('--md-sys-color-surface-container', hexFromArgb(palettes.neutral.tone(12)));
-        setProp('--md-sys-color-surface-container-high', hexFromArgb(palettes.neutral.tone(17)));
-        setProp('--md-sys-color-surface-container-highest', hexFromArgb(palettes.neutral.tone(22)));
+    // Set M3 Expressive 2025 System Color Tokens
+    for (const [prop, val] of Object.entries(tokens)) {
+        setProp(prop, val);
     }
 
     // Dynamic Material You Ambient Aura Gradients
-    setProp('--gradient-color-1', hexFromArgb(scheme.primaryContainer));
-    setProp('--gradient-color-2', hexFromArgb(scheme.secondaryContainer));
-    setProp('--gradient-color-3', hexFromArgb(scheme.tertiaryContainer));
+    setProp('--gradient-color-1', tokens['--md-sys-color-primary-container']);
+    setProp('--gradient-color-2', tokens['--md-sys-color-secondary-container']);
+    setProp('--gradient-color-3', tokens['--md-sys-color-tertiary-container']);
 
     // Dynamic Browser theme-color & SVG favicon
     try {
@@ -624,15 +579,17 @@ function setupQuickPaletteDock(prefix) {
         dock = document.createElement('div');
         dock.id = 'quickPaletteDock';
         dock.className = 'quick-palette-dock';
+        dock.setAttribute('role', 'toolbar');
+        dock.setAttribute('aria-label', 'Quick Palette');
         dock.innerHTML = `
             <div class="dock-panel" id="dockPanel">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                    <span class="label-medium" style="font-weight: bold;" data-i18n="quick_dock">Quick Palette</span>
-                    <a href="${prefix}generator/" class="body-small" style="text-decoration: underline; color: var(--md-sys-color-primary);" data-i18n="project_manager">Projects</a>
-                </div>
                 <div class="dock-swatches-row" id="dockSwatchesRow"></div>
+                <span class="dock-divider" aria-hidden="true"></span>
+                <a href="${prefix}generator/" class="dock-action-link" data-i18n-title="project_manager" data-i18n-aria-label="project_manager" title="Project Palettes" aria-label="Project Palettes">
+                    <span class="material-symbols-rounded">open_in_new</span>
+                </a>
             </div>
-            <button class="dock-toggle-btn" id="dockToggleBtn" title="Quick Palette Dock">
+            <button type="button" class="dock-toggle-btn" id="dockToggleBtn" title="Quick Palette Toolbar" aria-expanded="false" aria-controls="dockPanel">
                 <span class="material-symbols-rounded">palette</span>
             </button>
         `;
@@ -640,18 +597,27 @@ function setupQuickPaletteDock(prefix) {
     }
 
     const toggleBtn = document.getElementById('dockToggleBtn');
+    const toggleIcon = toggleBtn?.querySelector('.material-symbols-rounded');
     const panel = document.getElementById('dockPanel');
     const swatchesRow = document.getElementById('dockSwatchesRow');
+
+    const setDockOpen = (open) => {
+        if (!panel || !toggleBtn) return;
+        dock.classList.toggle('is-open', open);
+        panel.classList.toggle('is-open', open);
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        if (toggleIcon) toggleIcon.textContent = open ? 'close' : 'palette';
+    };
 
     if (toggleBtn && panel) {
         toggleBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            panel.classList.toggle('is-open');
+            setDockOpen(!panel.classList.contains('is-open'));
         });
 
         document.addEventListener('click', (e) => {
             if (!dock.contains(e.target)) {
-                panel.classList.remove('is-open');
+                setDockOpen(false);
             }
         });
     }
