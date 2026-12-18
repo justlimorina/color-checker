@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const css = readFileSync('assets/styles.css', 'utf8');
+const once = (needle) => assert.equal(css.split(needle).length - 1, 1, `${needle} must appear once`);
+
+for (const token of [
+  '--font-display:', '--font-ui:', '--font-mono:',
+  '--md-sys-shape-corner-extra-large-increased:',
+  '--md-sys-motion-easing-expressive:', '--md-sys-focus-ring:'
+]) once(token);
+
+assert.ok(!css.includes(':has('), 'no :has() page overrides');
+assert.ok(!css.includes('M3 Expressive layer'), 'appended layer removed');
