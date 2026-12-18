@@ -1,4 +1,4 @@
-const CACHE_NAME = 'color-checker-v13';
+const CACHE_NAME = 'color-checker-v14';
 const ASSETS = [
     './',
     'index.html',
@@ -39,7 +39,7 @@ const ASSETS = [
     'css-gradient-generator/script.js',
     'assets/vendor/material-web.js',
     'assets/vendor/material-color-utilities.js',
-    'https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Roboto+Slab:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap',
+    'https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap',
     'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200'
 ];
 

@@ -247,35 +247,40 @@ export function initLayout(activePageKey) {
         document.body.appendChild(bottomNav);
     }
     bottomNav.innerHTML = `
-        <a href="${prefix}index.html" class="md-bottom-nav__item ${activePageKey === 'landing' ? 'active' : ''}" title="Home">
+        <a href="${prefix}index.html" aria-label="Home" class="md-bottom-nav__item ${activePageKey === 'landing' ? 'active' : ''}" title="Home">
             <div class="md-bottom-nav__icon-container">
                 <md-ripple></md-ripple>
                 <md-icon class="md-bottom-nav__icon">home</md-icon>
             </div>
+            <span class="md-bottom-nav__label" data-i18n="nav_home">Home</span>
         </a>
-        <a href="${prefix}generator/" class="md-bottom-nav__item ${activePageKey === 'generator' ? 'active' : ''}" title="Palette Generator">
+        <a href="${prefix}generator/" aria-label="Palette Generator" class="md-bottom-nav__item ${activePageKey === 'generator' ? 'active' : ''}" title="Palette Generator">
             <div class="md-bottom-nav__icon-container">
                 <md-ripple></md-ripple>
                 <md-icon class="md-bottom-nav__icon">auto_awesome</md-icon>
             </div>
+            <span class="md-bottom-nav__label" data-i18n="smart_palette">Generator</span>
         </a>
-        <a href="${prefix}image-extractor/" class="md-bottom-nav__item ${activePageKey === 'image' ? 'active' : ''}" title="Image Extractor">
+        <a href="${prefix}image-extractor/" aria-label="Image Extractor" class="md-bottom-nav__item ${activePageKey === 'image' ? 'active' : ''}" title="Image Extractor">
             <div class="md-bottom-nav__icon-container">
                 <md-ripple></md-ripple>
                 <md-icon class="md-bottom-nav__icon">image_search</md-icon>
             </div>
+            <span class="md-bottom-nav__label" data-i18n="image_extractor">Image</span>
         </a>
-        <a href="${prefix}md3-theme-creator/" class="md-bottom-nav__item ${activePageKey === 'theme' ? 'active' : ''}" title="MD3 Theme Builder">
+        <a href="${prefix}md3-theme-creator/" aria-label="MD3 Theme Builder" class="md-bottom-nav__item ${activePageKey === 'theme' ? 'active' : ''}" title="MD3 Theme Builder">
             <div class="md-bottom-nav__icon-container">
                 <md-ripple></md-ripple>
                 <md-icon class="md-bottom-nav__icon">palette</md-icon>
             </div>
+            <span class="md-bottom-nav__label" data-i18n="theme_builder">Theme</span>
         </a>
         <button class="md-bottom-nav__item" id="bottomNavMoreBtn" title="More Options" aria-label="More Navigation Options">
             <div class="md-bottom-nav__icon-container">
                 <md-ripple></md-ripple>
                 <md-icon class="md-bottom-nav__icon">more_horiz</md-icon>
             </div>
+            <span class="md-bottom-nav__label">More</span>
         </button>
     `;
 
