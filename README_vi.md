@@ -128,7 +128,7 @@ Không gian làm việc "4 trong 1" với điều hướng tab tiện lợi:
 ### 📱 Kiến trúc giao diện & Trải nghiệm người dùng
 - **Thanh điều hướng Desktop (Navigation Rail):** Bố cục thanh trượt bên cạnh tinh gọn, có icon rõ ràng, hiển thị trạng thái đang xem và chú thích nhanh (tooltip).
 - **Thanh tiêu đề & Drawer trên Mobile:** Thanh Top App Bar kèm Navigation Drawer mở mượt mà với hiệu ứng làm nhòa nền phía sau (`backdrop-filter`).
-- **Thanh điều hướng chân trang Mobile (Bottom Nav):** Thanh điều hướng dạng icon-only chuẩn Material Design 3, thao tác ngón cái cực kỳ tiện lợi trên điện thoại.
+- **Thanh điều hướng chân trang Mobile (Bottom Nav):** Thanh điều hướng gọn gàng có nhãn (Trang chủ, Tạo màu, Ảnh, Giao diện, Thêm), nhãn đã bản địa hóa và vùng chạm tối thiểu 48px.
 - **Hệ thống màu động toàn diện (Material You):** Toàn bộ giao diện (thanh điều hướng, thẻ, nút bấm, viền) tự động đổi màu theo màu chính đang chọn ở cả chế độ Sáng (Light) và Tối (Dark).
 - **Hướng dẫn sử dụng tích hợp (User Guide Modal):** Bảng tra cứu tóm tắt các không gian màu (HEX, RGB, HSL, OKLCH, LAB), sắc độ (Tints, Shades, Tones) và các cấp độ chuẩn tiếp cận WCAG.
 - **Hỗ trợ 4 ngôn ngữ:** Thay đổi ngôn ngữ ngay tức thì không cần tải lại trang:

@@ -27,3 +27,9 @@ assert.match(css, /\.tabs-header\s*\{/);
 for (const key of ['image', 'contrast', 'gradient'])
   assert.ok(css.includes(`body[data-page-key="${key}"] .md-main > .card`));
 assert.ok(css.includes('body[data-page-key="image"] .image-drop-zone'));
+
+const sw = readFileSync('sw.js', 'utf8');
+assert.ok(!sw.includes("'color-checker-v14'"));
+assert.ok(!sw.includes('https://'), 'no cross-origin precache');
+for (const f of ['assets/script/shared/nav-items.js','assets/script/shared/landing-palette.js','assets/script/shared/landing.js'])
+  assert.ok(sw.includes(f), `sw precaches ${f}`);

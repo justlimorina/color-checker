@@ -127,7 +127,7 @@ A 4-in-1 workspace equipped with tabbed navigation:
 ### 📱 Responsive Shell & Layout Architecture
 - **Desktop Navigation Rail:** Clean, collapsible side rail featuring icon shortcuts, dynamic active states, and quick tooltips.
 - **Mobile Top App Bar & Drawer:** Modal Navigation Drawer with backdrop blur (`backdrop-filter`) and smooth transition animations.
-- **Mobile Bottom Navigation Bar:** Compact icon-only bottom navigation designed for thumb-friendly mobile navigation.
+- **Mobile Bottom Navigation Bar:** Compact labeled bottom navigation (Home, Generator, Image, Theme, More) with localized labels and 48px touch targets.
 - **Dynamic Theme Engine:** Real-time Material You dynamic theming that retints the entire interface (navigation, surfaces, buttons, highlights) to match the active primary color in both Light and Dark modes.
 - **User Guide Modal:** Built-in cheat sheet explaining color formats (HEX, RGB, HSL, OKLCH, LAB), variations (Tints, Shades, Tones), and WCAG compliance standards.
 - **Multi-Language Support:** Instant runtime language switching across 4 languages:
