@@ -1,4 +1,4 @@
-const CACHE_NAME = 'color-checker-v15';
+const CACHE_NAME = 'color-checker-v16';
 const ASSETS = [
     './',
     'index.html',
@@ -68,35 +68,68 @@ self.addEventListener('activate', event => {
     );
 });
 
-// Fetch Event - stale-while-revalidate / dynamic caching
+const NETWORK_FIRST_DESTINATIONS = new Set(['document', 'style', 'script', 'worker']);
+
+function isFreshAsset(request, url) {
+    const sameOrigin = url.origin === self.location.origin;
+    if (!sameOrigin) return false;
+    if (request.mode === 'navigate') return true;
+    if (NETWORK_FIRST_DESTINATIONS.has(request.destination)) return true;
+    return /\.(?:html|css|js)$/.test(url.pathname);
+}
+
+async function networkFirst(request, { navigation = false } = {}) {
+    const cache = await caches.open(CACHE_NAME);
+    try {
+        const response = await fetch(request);
+        if (response && response.status === 200) {
+            await cache.put(request, response.clone());
+        }
+        return response;
+    } catch (error) {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        if (navigation) {
+            const fallback = await cache.match('index.html');
+            if (fallback) return fallback;
+        }
+        throw error;
+    }
+}
+
+async function staleWhileRevalidate(request) {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    const fetchPromise = fetch(request).then(networkResponse => {
+        if (networkResponse && networkResponse.status === 200) {
+            const isLocal = networkResponse.type === 'basic';
+            const isCDN = request.url.includes('google') || request.url.includes('gstatic');
+
+            if (isLocal || isCDN) {
+                cache.put(request, networkResponse.clone());
+            }
+        }
+        return networkResponse;
+    }).catch(() => {
+        if (cached) return cached;
+        if (request.headers.get('accept') && request.headers.get('accept').includes('text/html')) {
+            return cache.match('index.html');
+        }
+    });
+
+    return cached || fetchPromise;
+}
+
+// Fetch Event - network-first for documents and code, stale-while-revalidate for media
 self.addEventListener('fetch', event => {
     // Only cache GET requests
     if (event.request.method !== 'GET') return;
 
-    event.respondWith(
-        caches.match(event.request).then(cachedResponse => {
-            // Stale-While-Revalidate strategy
-            const fetchPromise = fetch(event.request).then(networkResponse => {
-                if (networkResponse && networkResponse.status === 200) {
-                    const isLocal = networkResponse.type === 'basic';
-                    const isCDN = event.request.url.includes('google') || event.request.url.includes('gstatic');
-                    
-                    if (isLocal || isCDN) {
-                        const responseToCache = networkResponse.clone();
-                        caches.open(CACHE_NAME).then(cache => {
-                            cache.put(event.request, responseToCache);
-                        });
-                    }
-                }
-                return networkResponse;
-            }).catch(() => {
-                // If network fails and there is no cache, handle fallback
-                if (!cachedResponse && event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html')) {
-                    return caches.match('index.html');
-                }
-            });
+    const url = new URL(event.request.url);
+    if (isFreshAsset(event.request, url)) {
+        event.respondWith(networkFirst(event.request, { navigation: event.request.mode === 'navigate' }));
+        return;
+    }
 
-            return cachedResponse || fetchPromise;
-        })
-    );
+    event.respondWith(staleWhileRevalidate(event.request));
 });
