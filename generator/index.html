@@ -14,51 +14,6 @@
     <link rel="manifest" href="../manifest.json">
     <meta name="theme-color" content="#624E9A">
     <link rel="apple-touch-icon" href="../assets/images/amelia_logo.svg">
-    <style>
-        /* Tab Styles for the Generator Workstation */
-        .tabs-header {
-            display: flex;
-            gap: 8px;
-            margin-bottom: var(--spacing-l);
-            border-bottom: 1px solid var(--md-sys-color-outline-variant);
-            padding-bottom: 8px;
-            overflow-x: auto;
-        }
-        .tab-trigger {
-            background: transparent;
-            border: none;
-            outline: none;
-            padding: 8px 16px;
-            font-family: inherit;
-            font-size: 1rem;
-            font-weight: 500;
-            color: var(--md-sys-color-on-surface-variant);
-            cursor: pointer;
-            border-radius: 100px;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-        .tab-trigger:hover {
-            background: var(--md-sys-color-surface-container-high);
-            color: var(--md-sys-color-on-surface);
-        }
-        .tab-trigger.active {
-            background: var(--md-sys-color-primary-container);
-            color: var(--md-sys-color-on-primary-container);
-            font-weight: 700;
-        }
-        .tab-panel {
-            display: none;
-        }
-        .tab-panel.active {
-            display: block;
-            animation: fadeIn 0.3s ease;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
     <script>
         (function() {
             var theme = localStorage.getItem('theme_mode');

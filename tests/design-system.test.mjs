@@ -17,3 +17,9 @@ const landingHtml = readFileSync('index.html', 'utf8');
 assert.ok(!/<style[\s>]/.test(landingHtml), 'index.html has no inline style');
 assert.ok(landingHtml.includes('id="paletteSwatches"'));
 assert.ok(!/class="palette-swatch"[^>]*>[0-9A-F]{6}</i.test(landingHtml), 'no hardcoded swatches');
+
+for (const file of ['index.html','generator/index.html','contrast-checker/index.html','css-gradient-generator/index.html','image-extractor/index.html','matrix/index.html','md3-theme-creator/index.html']) {
+  assert.ok(!/<style[\s>]/.test(readFileSync(file, 'utf8')), `${file} has inline style`);
+}
+assert.ok(css.includes('--md-filled-button-container-shape: var(--md-sys-shape-corner-full);'));
+assert.match(css, /\.tabs-header\s*\{/);
