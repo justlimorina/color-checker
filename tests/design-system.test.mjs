@@ -23,3 +23,7 @@ for (const file of ['index.html','generator/index.html','contrast-checker/index.
 }
 assert.ok(css.includes('--md-filled-button-container-shape: var(--md-sys-shape-corner-full);'));
 assert.match(css, /\.tabs-header\s*\{/);
+
+for (const key of ['image', 'contrast', 'gradient'])
+  assert.ok(css.includes(`body[data-page-key="${key}"] .md-main > .card`));
+assert.ok(css.includes('body[data-page-key="image"] .image-drop-zone'));
