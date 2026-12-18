@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Roboto+Slab:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles.css">
@@ -278,6 +278,89 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* Color-first landing refresh: expressive palette up front, tools close at hand. */
+        .landing-hero {
+            display: grid;
+            grid-template-columns: minmax(0, .92fr) minmax(380px, 1.08fr);
+            align-items: center;
+            gap: clamp(32px, 6vw, 88px);
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: clamp(44px, 6vw, 84px) clamp(24px, 6vw, 92px) 56px;
+            text-align: left;
+        }
+        .landing-hero::before { left: auto; right: 2%; transform: none; }
+        .landing-copy { max-width: 620px; }
+        .landing-title {
+            max-width: 620px;
+            font: 500 clamp(3.2rem, 6.2vw, 5.8rem)/.98 'Google Sans Flex', 'Roboto', sans-serif !important;
+            letter-spacing: -.055em;
+        }
+        .landing-title span {
+            color: var(--md-sys-color-primary);
+            background: none;
+            -webkit-text-fill-color: currentColor;
+            background-clip: border-box;
+        }
+        .landing-desc { max-width: 510px; margin-bottom: 30px; }
+        .landing-actions { justify-content: flex-start; }
+        .palette-showcase {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 410px;
+            padding: 20px;
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: 30px;
+            background: var(--md-sys-color-surface-container-low);
+            box-shadow: 0 24px 70px rgba(45, 31, 70, .12);
+            transform: rotate(1deg);
+        }
+        .palette-swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; height: 290px; }
+        .palette-swatch {
+            display: flex; align-items: flex-end; padding: 12px 8px;
+            border-radius: 16px; color: #fff;
+            font: 500 .68rem 'Roboto Mono', monospace;
+            text-shadow: 0 1px 8px #0008;
+        }
+        .palette-swatch:nth-child(1) { background: #624E9A; }
+        .palette-swatch:nth-child(2) { background: #CDB6F2; color: #30234b; text-shadow: none; }
+        .palette-swatch:nth-child(3) { background: #F2C6A0; color: #38291e; text-shadow: none; }
+        .palette-swatch:nth-child(4) { background: #597B73; }
+        .palette-swatch:nth-child(5) { background: #263A4A; }
+        .palette-caption { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 4px 0; color:var(--md-sys-color-on-surface-variant); font-size:.85rem; }
+        .palette-caption strong { color:var(--md-sys-color-on-surface); font-weight:600; }
+        .palette-caption .material-symbols-rounded { color:var(--md-sys-color-primary); }
+        .features-section { max-width: 1440px; padding: 42px clamp(24px, 6vw, 92px) 64px; }
+        .features-section-header { text-align: left; margin-bottom: 26px; }
+        .features-section-header p { margin: 0; }
+        .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .feature-card { flex-direction: column; gap: 22px; min-height: 208px; border-radius: 24px; }
+        @media (max-width: 980px) {
+            .landing-hero { grid-template-columns: 1fr 1fr; gap: 28px; padding-inline: 28px; }
+            .landing-title { font-size: clamp(3rem, 6vw, 4.2rem); }
+            .palette-showcase { min-height: 340px; }
+            .palette-swatches { height: 230px; }
+            .features-section { padding-inline: 28px; }
+            .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 780px) {
+            .landing-hero { grid-template-columns: 1fr; }
+            .landing-copy { max-width: 680px; }
+            .palette-showcase { min-height: 340px; }
+        }
+        @media (max-width: 600px) {
+            .landing-hero { grid-template-columns: 1fr; gap: 30px; padding: 44px 20px 34px; }
+            .landing-title { font-size: clamp(2.8rem, 12vw, 4rem); }
+            .landing-desc { font-size: 1rem; }
+            .palette-showcase { min-height: 285px; padding: 14px; }
+            .palette-swatches { height: 198px; gap: 6px; }
+            .palette-swatch { padding: 8px 4px; font-size: .56rem; }
+            .features-section { padding: 34px 20px 48px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .feature-card { min-height: 0; flex-direction: row; gap: 16px; }
+        }
     </style>
     <script>
         (function () {
@@ -295,6 +378,7 @@
     <main class="md-main">
         <!-- Hero Section -->
         <section class="landing-hero">
+          <div class="landing-copy">
             <p class="landing-eyebrow">Limorina Color Checker</p>
             <h1 class="landing-title"><span data-i18n="landing_hero_title">Build beautiful palettes with Material
                     You</span></h1>
@@ -310,6 +394,13 @@
                     <span data-i18n="theme_builder">MD3 Theme Builder</span>
                 </md-outlined-button>
             </div>
+          </div>
+          <div class="palette-showcase" aria-label="A sample five color palette">
+            <div class="palette-swatches">
+                <div class="palette-swatch">624E9A</div><div class="palette-swatch">CDB6F2</div><div class="palette-swatch">F2C6A0</div><div class="palette-swatch">597B73</div><div class="palette-swatch">263A4A</div>
+            </div>
+            <div class="palette-caption"><strong>A little color goes a long way</strong><span class="material-symbols-rounded" aria-hidden="true">palette</span></div>
+          </div>
         </section>
 
         <!-- Features Grid -->
