@@ -2,6 +2,7 @@ import { translations } from '../config.js';
 import { themeFromSourceColor, argbFromHex, hexFromArgb } from '../../vendor/material-color-utilities.js';
 import { ColorUtils } from '../utils.js';
 import { ProjectManager } from '../projects.js';
+import { NAV_ITEMS, BOTTOM_NAV_KEYS, navHref } from './nav-items.js';
 
 const BRAND_HEX = '624E9A';
 
@@ -26,6 +27,7 @@ function getPathPrefix() {
 
 export function initLayout(activePageKey) {
     layoutState.activePageKey = activePageKey;
+    document.body.dataset.pageKey = activePageKey;
     const prefix = getPathPrefix();
 
     // 1. Inject CSS and Material Symbols (Outlined & Rounded) if not already present
@@ -54,6 +56,18 @@ export function initLayout(activePageKey) {
         rail.className = 'md-nav-rail';
         document.body.insertBefore(rail, scrim.nextSibling);
     }
+    const railDestinations = NAV_ITEMS.map(item => {
+        const label = translations.en[item.labelKey] || item.labelKey;
+        const active = activePageKey === item.key;
+        return `
+            <a href="${navHref(item, prefix)}" class="md-rail-item ${active ? 'active' : ''}" id="rail-${item.key}" title="${label}" data-i18n-title="${item.labelKey}" data-i18n-aria-label="${item.labelKey}" aria-label="${label}"${active ? ' aria-current="page"' : ''}>
+                <div class="md-rail-item__icon-container">
+                    <md-ripple></md-ripple>
+                    <md-icon class="md-rail-item__icon">${item.icon}</md-icon>
+                </div>
+            </a>`;
+    }).join('');
+
     rail.innerHTML = `
         <div class="md-nav-rail__top">
             <a href="${prefix}index.html" class="md-nav-rail__logo-wrapper" aria-label="Limorina's Personal Page">
@@ -63,48 +77,7 @@ export function initLayout(activePageKey) {
         </div>
 
         <div class="md-nav-rail__destinations">
-            <a href="${prefix}index.html" class="md-rail-item ${activePageKey === 'landing' ? 'active' : ''}" id="rail-home" title="Home">
-                <div class="md-rail-item__icon-container">
-                    <md-ripple></md-ripple>
-                    <md-icon class="md-rail-item__icon">home</md-icon>
-                </div>
-            </a>
-            <a href="${prefix}generator/" class="md-rail-item ${activePageKey === 'generator' ? 'active' : ''}" id="rail-generator" title="Generator & Palette">
-                <div class="md-rail-item__icon-container">
-                    <md-ripple></md-ripple>
-                    <md-icon class="md-rail-item__icon">auto_awesome</md-icon>
-                </div>
-            </a>
-            <a href="${prefix}image-extractor/" class="md-rail-item ${activePageKey === 'image' ? 'active' : ''}" id="rail-image" title="Image Extractor">
-                <div class="md-rail-item__icon-container">
-                    <md-ripple></md-ripple>
-                    <md-icon class="md-rail-item__icon">image_search</md-icon>
-                </div>
-            </a>
-            <a href="${prefix}md3-theme-creator/" class="md-rail-item ${activePageKey === 'theme' ? 'active' : ''}" id="rail-theme" title="MD3 Theme Builder">
-                <div class="md-rail-item__icon-container">
-                    <md-ripple></md-ripple>
-                    <md-icon class="md-rail-item__icon">palette</md-icon>
-                </div>
-            </a>
-            <a href="${prefix}contrast-checker/" class="md-rail-item ${activePageKey === 'contrast' ? 'active' : ''}" id="rail-contrast" title="Contrast Checker">
-                <div class="md-rail-item__icon-container">
-                    <md-ripple></md-ripple>
-                    <md-icon class="md-rail-item__icon">contrast</md-icon>
-                </div>
-            </a>
-            <a href="${prefix}matrix/" class="md-rail-item ${activePageKey === 'matrix' ? 'active' : ''}" id="rail-matrix" title="Contrast Matrix">
-                <div class="md-rail-item__icon-container">
-                    <md-ripple></md-ripple>
-                    <md-icon class="md-rail-item__icon">grid_on</md-icon>
-                </div>
-            </a>
-            <a href="${prefix}css-gradient-generator/" class="md-rail-item ${activePageKey === 'gradient' ? 'active' : ''}" id="rail-gradient" title="Gradient Generator">
-                <div class="md-rail-item__icon-container">
-                    <md-ripple></md-ripple>
-                    <md-icon class="md-rail-item__icon">gradient</md-icon>
-                </div>
-            </a>
+            ${railDestinations}
         </div>
 
         <div class="md-nav-rail__bottom">
@@ -166,6 +139,16 @@ export function initLayout(activePageKey) {
         drawer.setAttribute('role', 'dialog');
         document.body.insertBefore(drawer, header.nextSibling);
     }
+    const drawerNavItems = NAV_ITEMS.map(item => {
+        const label = translations.en[item.labelKey] || item.labelKey;
+        const active = activePageKey === item.key;
+        return `
+                <md-list-item type="link" href="${navHref(item, prefix)}" class="md-nav-item ${active ? 'active' : ''}" id="nav-${item.key}" data-i18n-aria-label="${item.labelKey}" data-i18n-title="${item.labelKey}"${active ? ' aria-current="page"' : ''}>
+                    <md-icon slot="start">${item.icon}</md-icon>
+                    <div slot="headline" data-i18n="${item.labelKey}">${label}</div>
+                </md-list-item>`;
+    }).join('');
+
     drawer.innerHTML = `
         <div class="md-nav-drawer__header">
             <md-icon-button id="closeDrawerBtn" aria-label="Close navigation">
@@ -181,34 +164,7 @@ export function initLayout(activePageKey) {
         <div class="md-nav-drawer__content">
             <p class="md-nav-drawer__headline" data-i18n="menu">Navigation</p>
             <md-list class="md-nav-drawer__list">
-                <md-list-item type="link" href="${prefix}index.html" class="md-nav-item ${activePageKey === 'landing' ? 'active' : ''}" id="nav-home">
-                    <md-icon slot="start">home</md-icon>
-                    <div slot="headline" data-i18n="nav_home">Home</div>
-                </md-list-item>
-                <md-list-item type="link" href="${prefix}generator/" class="md-nav-item ${activePageKey === 'generator' ? 'active' : ''}" id="nav-generator">
-                    <md-icon slot="start">auto_awesome</md-icon>
-                    <div slot="headline" data-i18n="smart_palette">Generator & Palette</div>
-                </md-list-item>
-                <md-list-item type="link" href="${prefix}image-extractor/" class="md-nav-item ${activePageKey === 'image' ? 'active' : ''}" id="nav-image">
-                    <md-icon slot="start">image_search</md-icon>
-                    <div slot="headline" data-i18n="image_extractor">Image Extractor</div>
-                </md-list-item>
-                <md-list-item type="link" href="${prefix}md3-theme-creator/" class="md-nav-item ${activePageKey === 'theme' ? 'active' : ''}" id="nav-theme">
-                    <md-icon slot="start">palette</md-icon>
-                    <div slot="headline" data-i18n="theme_builder">MD3 Theme Builder</div>
-                </md-list-item>
-                <md-list-item type="link" href="${prefix}contrast-checker/" class="md-nav-item ${activePageKey === 'contrast' ? 'active' : ''}" id="nav-contrast">
-                    <md-icon slot="start">contrast</md-icon>
-                    <div slot="headline" data-i18n="custom_contrast">Custom Contrast Checker</div>
-                </md-list-item>
-                <md-list-item type="link" href="${prefix}matrix/" class="md-nav-item ${activePageKey === 'matrix' ? 'active' : ''}" id="nav-matrix">
-                    <md-icon slot="start">grid_on</md-icon>
-                    <div slot="headline" data-i18n="contrast_matrix">Contrast Matrix</div>
-                </md-list-item>
-                <md-list-item type="link" href="${prefix}css-gradient-generator/" class="md-nav-item ${activePageKey === 'gradient' ? 'active' : ''}" id="nav-gradient">
-                    <md-icon slot="start">gradient</md-icon>
-                    <div slot="headline" data-i18n="gradient_generator">Gradient Generator</div>
-                </md-list-item>
+                ${drawerNavItems}
             </md-list>
 
             <md-divider style="margin: 16px 0;"></md-divider>
@@ -246,41 +202,29 @@ export function initLayout(activePageKey) {
         bottomNav.setAttribute('aria-label', 'Mobile Navigation');
         document.body.appendChild(bottomNav);
     }
+    const bottomNavItems = BOTTOM_NAV_KEYS.map(key => {
+        const item = NAV_ITEMS.find(i => i.key === key);
+        const label = translations.en[item.labelKey] || item.labelKey;
+        const short = translations.en[item.shortKey] || label;
+        const active = activePageKey === item.key;
+        return `
+        <a href="${navHref(item, prefix)}" aria-label="${label}" data-i18n-aria-label="${item.labelKey}" title="${label}" data-i18n-title="${item.labelKey}" class="md-bottom-nav__item ${active ? 'active' : ''}"${active ? ' aria-current="page"' : ''}>
+            <div class="md-bottom-nav__icon-container">
+                <md-ripple></md-ripple>
+                <md-icon class="md-bottom-nav__icon">${item.icon}</md-icon>
+            </div>
+            <span class="md-bottom-nav__label" data-i18n="${item.shortKey}">${short}</span>
+        </a>`;
+    }).join('');
+
     bottomNav.innerHTML = `
-        <a href="${prefix}index.html" aria-label="Home" class="md-bottom-nav__item ${activePageKey === 'landing' ? 'active' : ''}" title="Home">
-            <div class="md-bottom-nav__icon-container">
-                <md-ripple></md-ripple>
-                <md-icon class="md-bottom-nav__icon">home</md-icon>
-            </div>
-            <span class="md-bottom-nav__label" data-i18n="nav_home">Home</span>
-        </a>
-        <a href="${prefix}generator/" aria-label="Palette Generator" class="md-bottom-nav__item ${activePageKey === 'generator' ? 'active' : ''}" title="Palette Generator">
-            <div class="md-bottom-nav__icon-container">
-                <md-ripple></md-ripple>
-                <md-icon class="md-bottom-nav__icon">auto_awesome</md-icon>
-            </div>
-            <span class="md-bottom-nav__label" data-i18n="smart_palette">Generator</span>
-        </a>
-        <a href="${prefix}image-extractor/" aria-label="Image Extractor" class="md-bottom-nav__item ${activePageKey === 'image' ? 'active' : ''}" title="Image Extractor">
-            <div class="md-bottom-nav__icon-container">
-                <md-ripple></md-ripple>
-                <md-icon class="md-bottom-nav__icon">image_search</md-icon>
-            </div>
-            <span class="md-bottom-nav__label" data-i18n="image_extractor">Image</span>
-        </a>
-        <a href="${prefix}md3-theme-creator/" aria-label="MD3 Theme Builder" class="md-bottom-nav__item ${activePageKey === 'theme' ? 'active' : ''}" title="MD3 Theme Builder">
-            <div class="md-bottom-nav__icon-container">
-                <md-ripple></md-ripple>
-                <md-icon class="md-bottom-nav__icon">palette</md-icon>
-            </div>
-            <span class="md-bottom-nav__label" data-i18n="theme_builder">Theme</span>
-        </a>
-        <button class="md-bottom-nav__item" id="bottomNavMoreBtn" title="More Options" aria-label="More Navigation Options">
+        ${bottomNavItems}
+        <button class="md-bottom-nav__item" id="bottomNavMoreBtn" title="More" data-i18n-title="nav_more" aria-label="More" data-i18n-aria-label="nav_more">
             <div class="md-bottom-nav__icon-container">
                 <md-ripple></md-ripple>
                 <md-icon class="md-bottom-nav__icon">more_horiz</md-icon>
             </div>
-            <span class="md-bottom-nav__label">More</span>
+            <span class="md-bottom-nav__label" data-i18n="nav_more">More</span>
         </button>
     `;
 
@@ -509,6 +453,20 @@ export function setLanguage(lang) {
         const key = el.getAttribute('data-i18n-target');
         if (translations[lang] && translations[lang][key]) {
             el.textContent = translations[lang][key];
+        }
+    });
+
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria-label');
+        if (translations[lang] && translations[lang][key]) {
+            el.setAttribute('aria-label', translations[lang][key]);
+        }
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (translations[lang] && translations[lang][key]) {
+            el.setAttribute('title', translations[lang][key]);
         }
     });
 

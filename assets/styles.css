@@ -3303,9 +3303,9 @@ body.dark-theme .md-logo--dark {
     font-weight: 700;
 }
 .md-rail-item.active .md-rail-item__icon-container {
-    background-color: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    box-shadow: none;
 }
 .md-rail-item__icon {
     font-size: 24px;
@@ -3495,6 +3495,8 @@ body.dark-theme .md-logo--dark {
     align-items: center;
     justify-content: center;
     flex: 1;
+    min-width: 0;
+    min-height: 48px;
     height: 100%;
     text-decoration: none;
     color: var(--md-sys-color-on-surface-variant);
@@ -3527,9 +3529,9 @@ body.dark-theme .md-logo--dark {
 }
 
 .md-bottom-nav__item.active .md-bottom-nav__icon-container {
-    background-color: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    box-shadow: none;
 }
 
 .md-bottom-nav__icon {
